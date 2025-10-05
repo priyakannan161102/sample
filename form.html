@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation with Output</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    .form-container { display: inline-block; text-align: left; }
+    .success-message { color: green; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label>Name:</label><br>
+      <input type="text" id="name"><br><br>
+
+      <label>Email:</label><br>
+      <input type="email" id="email"><br><br>
+
+      <label>Password:</label><br>
+      <input type="password" id="password"><br><br>
+
+      <label>Gender:</label><br>
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+      <input type="radio" name="gender" value="Other"> Other<br><br>
+
+      <button type="button" onclick="submitForm()">Submit</button>
+    </form>
+
+    <div class="success-message" id="result"></div>
+  </div>
+
+  <script>
+    function submitForm() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+
+      if (!name || !email || !gender) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const result = `
+        <strong>Form Submitted Successfully!</strong><br>
+        Name: ${name}<br>
+        Email: ${email}<br>
+        Gender: ${gender}
+      `;
+      document.getElementById("result").innerHTML = result;
+    }
+  </script>
+</body>
+</html>
